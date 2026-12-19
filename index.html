@@ -83,11 +83,14 @@ h1 .l2 { background: linear-gradient(95deg, var(--fg) 30%, var(--gold)); -webkit
 .scrollcue b { display: inline-block; font-weight: 400; animation: bob 1.8s ease-in-out infinite; color: var(--ember); }
 @keyframes bob { 50% { transform: translateY(6px); } }
 .portrait { position: relative; justify-self: center; width: min(100%, 360px); isolation: isolate; }
-.portrait::before { content:""; position:absolute; inset:12% 0 6%; z-index:-1; border-radius:50%; background:radial-gradient(ellipse at 50% 48%, rgba(227,168,47,.2), transparent 68%); filter:blur(24px); animation: portrait-glow 5s ease-in-out infinite; }
-.portrait .frame { aspect-ratio: 4/5; border-radius: 22px; overflow: visible; border: 0; background: transparent; box-shadow: none; }
-.portrait img { width: auto; max-width: none; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 22px 24px rgba(3,12,8,.36)); transform-origin: 50% 92%; animation: portrait-float 5.5s ease-in-out infinite; }
-@keyframes portrait-float { 0%,100% { transform: translateY(0) rotate(-.7deg); } 50% { transform: translateY(-8px) rotate(.7deg); } }
+.portrait::before { content:""; position:absolute; inset:8% -8% 5%; z-index:-1; border-radius:50%; background:radial-gradient(ellipse at 50% 48%, rgba(227,168,47,.25), transparent 68%); filter:blur(28px); animation: portrait-glow 5s ease-in-out infinite; }
+.portrait::after { content:""; position:absolute; z-index:-1; inset:-3% -4%; border:1px solid rgba(246,196,83,.22); border-radius:48% 48% 44% 44%; transform:rotate(7deg); animation: portrait-orbit 12s linear infinite; pointer-events:none; }
+.portrait .frame { position:relative; aspect-ratio:3/4; border-radius:24px; overflow:hidden; border:1px solid rgba(246,196,83,.28); background:linear-gradient(150deg,#26352e,#121b17 70%); box-shadow:0 28px 80px -30px rgba(0,0,0,.8),0 0 42px rgba(227,168,47,.08); transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); transform-style:preserve-3d; transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .3s; will-change:transform; }
+.portrait .frame::after { content:""; position:absolute; inset:0; background:radial-gradient(260px circle at var(--px,50%) var(--py,42%),rgba(246,196,83,.24),transparent 68%),linear-gradient(180deg,rgba(7,17,13,.08),transparent 42%,rgba(7,17,13,.22)); mix-blend-mode:screen; pointer-events:none; }
+.portrait img { width:100%; max-width:none; height:100%; object-fit:cover; object-position:center 48%; transform:scale(1.025) translate(var(--shift-x,0px),var(--shift-y,0px)); transition:transform .24s ease-out; }
+.portrait:hover .frame { box-shadow:0 32px 90px -28px rgba(0,0,0,.82),0 0 54px rgba(227,168,47,.18); }
 @keyframes portrait-glow { 0%,100% { opacity:.62; transform:scale(.96); } 50% { opacity:1; transform:scale(1.04); } }
+@keyframes portrait-orbit { to { transform:rotate(367deg); } }
 .portrait .chip { position: absolute; left: -14px; bottom: 22px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font: 400 12px var(--font-mono); color: var(--muted); }
 .portrait .chip b { display: block; color: var(--fg); font: 600 14px var(--font-display); }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(44px, 7vw, 80px); border-top: 1px solid var(--line); }
@@ -244,7 +247,7 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap
         <div class="scrollcue rv" style="--d:.36s"><b aria-hidden="true">↓</b> Défilez, la suite est plus bas</div>
       </div>
       <div class="portrait rv" style="--d:.2s">
-        <div class="frame"><img src="img/abdellah-transparent.png" alt="Portrait d'Abdellah Jaber" width="318" height="341" fetchpriority="high"></div>
+        <div class="frame"><img src="img/abdellah-full.png" alt="Abdellah Jaber en costume" width="864" height="1152" fetchpriority="high"></div>
         <div class="chip"><b>Abdellah Jaber</b>ISTA Roche Noire · 2025–2027</div>
       </div>
     </div>
@@ -524,6 +527,16 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap
       var r = hero.getBoundingClientRect();
       hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
+    if (!reduce && matchMedia("(pointer: fine)").matches) {
+      var portrait = document.querySelector(".portrait"), frameCard = portrait.querySelector(".frame");
+      frameCard.addEventListener("pointermove", function (e) {
+        var r = frameCard.getBoundingClientRect(), x = Math.max(-1, Math.min(1, ((e.clientX-r.left)/r.width-.5)*2)), y = Math.max(-1, Math.min(1, ((e.clientY-r.top)/r.height-.5)*2));
+        frameCard.style.setProperty("--px", ((x+1)*50)+"%"); frameCard.style.setProperty("--py", ((y+1)*50)+"%");
+        frameCard.style.setProperty("--tilt-x", (x*6)+"deg"); frameCard.style.setProperty("--tilt-y", (-y*6)+"deg");
+        frameCard.style.setProperty("--shift-x", (-x*4)+"px"); frameCard.style.setProperty("--shift-y", (-y*4)+"px");
+      });
+      frameCard.addEventListener("pointerleave", function () { ["--tilt-x","--tilt-y","--shift-x","--shift-y"].forEach(function (v) { frameCard.style.removeProperty(v); }); frameCard.style.setProperty("--px","50%"); frameCard.style.setProperty("--py","42%"); });
+    }
   }
 
   /* Project carousel */
