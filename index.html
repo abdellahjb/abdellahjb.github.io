@@ -82,13 +82,14 @@ h1 .l2 { background: linear-gradient(95deg, var(--fg) 30%, var(--gold)); -webkit
 .scrollcue { margin-top: 34px; font: 400 13px var(--font-mono); color: var(--muted); display: inline-flex; gap: 10px; align-items: center; }
 .scrollcue b { display: inline-block; font-weight: 400; animation: bob 1.8s ease-in-out infinite; color: var(--ember); }
 @keyframes bob { 50% { transform: translateY(6px); } }
-.portrait { position: relative; justify-self: center; width: min(100%, 360px); isolation: isolate; }
+.portrait { position: relative; justify-self: center; width: min(100%, 420px); isolation: isolate; }
 .portrait::before { content:""; position:absolute; inset:12% 0 6%; z-index:-1; border-radius:50%; background:radial-gradient(ellipse at 50% 48%, rgba(227,168,47,.2), transparent 68%); filter:blur(24px); animation: portrait-glow 5s ease-in-out infinite; }
-.portrait .frame { position:relative; aspect-ratio:4/5; overflow:visible; border:0; background:transparent; box-shadow:none; transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); transform-style:preserve-3d; transition:transform .22s cubic-bezier(.2,.7,.2,1); will-change:transform; }
-.portrait .frame::after { content:""; position:absolute; z-index:2; inset:0; background:radial-gradient(200px circle at var(--px,50%) var(--py,42%),rgba(246,196,83,.16),transparent 68%); -webkit-mask:url("img/abdellah-transparent.png") center/100% 100% no-repeat; mask:url("img/abdellah-transparent.png") center/100% 100% no-repeat; pointer-events:none; }
-.portrait img { width:auto; max-width:none; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 18px 22px rgba(3,12,8,.4)); transform-origin:50% 92%; animation:portrait-float 5.5s ease-in-out infinite; }
+.portrait .frame { position:relative; aspect-ratio:5/4; overflow:hidden; border:1px solid rgba(246,196,83,.24); border-radius:24px; background:linear-gradient(145deg,#27332e,#111b16); box-shadow:0 28px 80px -30px rgba(0,0,0,.68),0 0 42px rgba(227,168,47,.08); transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); transform-style:preserve-3d; transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .3s; will-change:transform; }
+.portrait .frame::after { content:""; position:absolute; z-index:2; inset:0; background:radial-gradient(240px circle at var(--px,50%) var(--py,42%),rgba(246,196,83,.2),transparent 68%),linear-gradient(180deg,rgba(11,23,18,.04),transparent 48%,rgba(11,23,18,.2)); pointer-events:none; }
+.portrait img { width:100%; max-width:none; height:100%; object-fit:cover; object-position:center 40%; filter:contrast(1.04) saturate(.88) brightness(.92); transform-origin:50% 50%; animation:portrait-float 6s ease-in-out infinite; }
+.portrait:hover .frame { box-shadow:0 32px 90px -28px rgba(0,0,0,.78),0 0 52px rgba(227,168,47,.16); }
 @keyframes portrait-glow { 0%,100% { opacity:.62; transform:scale(.96); } 50% { opacity:1; transform:scale(1.04); } }
-@keyframes portrait-float { 0%,100% { transform:translateY(0) rotate(-.5deg); } 50% { transform:translateY(-7px) rotate(.5deg); } }
+@keyframes portrait-float { 0%,100% { transform:scale(1.035) translateY(0); } 50% { transform:scale(1.035) translateY(-4px); } }
 .portrait .chip { position:relative; z-index:3; align-self:flex-start; margin:12px 0 0 4px; background: color-mix(in srgb,var(--surface-2) 88%,transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border: 1px solid color-mix(in srgb,var(--gold) 22%,var(--line)); border-radius: 12px; padding: 10px 14px; font: 400 12px var(--font-mono); color: var(--muted); box-shadow:0 10px 32px rgba(3,12,8,.28); }
 .portrait .chip b { display: block; color: var(--fg); font: 600 14px var(--font-display); }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(44px, 7vw, 80px); border-top: 1px solid var(--line); }
@@ -186,7 +187,7 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 
 @media (max-width: 860px) {
   .hero-grid, .two { grid-template-columns: 1fr; }
-  .portrait { justify-self: start; width: min(92%, 360px); order: -1; margin-top:10px; }
+  .portrait { justify-self: start; width: min(92%, 420px); order: -1; margin-top:10px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { padding-left: 0; border-left: 0; }
   .stat:nth-child(n+3) { margin-top: 22px; }
@@ -245,7 +246,7 @@ footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap
         <div class="scrollcue rv" style="--d:.36s"><b aria-hidden="true">↓</b> Défilez, la suite est plus bas</div>
       </div>
       <div class="portrait rv" style="--d:.2s">
-        <div class="frame"><img src="img/abdellah-transparent.png" alt="Portrait d'Abdellah Jaber" width="318" height="341" fetchpriority="high"></div>
+        <div class="frame"><img src="img/abdellah.jpg" alt="Portrait d'Abdellah Jaber" width="628" height="341" fetchpriority="high"></div>
         <div class="chip"><b>Abdellah Jaber</b>ISTA Roche Noire · 2025–2027</div>
       </div>
     </div>
